@@ -13,7 +13,7 @@
 	</div>
 	<div class="space_2"></div>
 	<div class="square_button">
-		<a href="accueil" class="button">Se connecter</a>
+		<a href="etape1" class="button">Se connecter</a>
 	</div>
 	<div class="inscription">Pas de compte ?&nbsp;&nbsp;<a href="inscription" class="inscription2">S'inscrire</a></div>
 </div>

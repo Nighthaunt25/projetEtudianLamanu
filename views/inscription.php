@@ -13,7 +13,7 @@
         </div>
 	</div>
 	<div class="infos_2">
-		<div class="Entreprise">
+		<div class="Entreprise">Entreprise
 			<input type=text class="Entreprise2" placeholder="Nom de votre entreprise">
 		</div>
 		<div class="ep">E-mail professionnel
@@ -28,12 +28,12 @@
 		<div class="cMDP">Confirmer le mot de passe
 			<input type=text class="cMDP2" placeholder="Repetez le mot de passe">
         </div>
+		<div class="space_2"></div>
+		<div class="button_inscription">S'inscrire</div> 
+		
 	</div>
-	<div class="space_2"></div>
-	<div class="square_button">
-		<a href="accueil" class="button">Se connecter</a>
-	</div>
-	<div class="inscription">Pas de compte ?&nbsp;&nbsp;<a href="inscription" class="inscription2">S'inscrire</a></div>
+	
+	
 </div>
 
 
