@@ -1,7 +1,7 @@
 <?php ob_start() ?>
 
 <div class="square_central">
-	<div class="arrow_parent"><ion-icon name="chevron-back-outline" class="arrow"></ion-icon></div>
+    <div class="arrow_parent"><ion-icon name="chevron-back-outline" class="arrow"></ion-icon></div>
     <div class="text_top">
         <div class="etape">étape 2 sur 4</div>
         <div class="Specialite">Besoin</div>
@@ -13,11 +13,14 @@
         <div class="square_bar_4"></div>
     </div>
     <div class="space_1"></div>
-    <div class="profile"><h1>Quel est votre besoin ?</h1></div>
-    <div class="text_middle">Pour un profil&nbsp;&nbsp;<div class="surligner">Developpement Web</div></div>
+    <div class="profile">
+        <h1>Quel est votre besoin ?</h1>
+    </div>
+    <div class="text_middle">Pour un profil&nbsp;&nbsp;<div class="surligner">Developpement Web</div>
+    </div>
     <div class="categorie1">
         <div class="c1">
-            <div class="top_1">  
+            <div class="top_1">
                 <div class="logo_1"><ion-icon name="globe-outline" class="web"></ion-icon></ion-icon></div>
                 <div class="elipse_1"></div>
             </div>
@@ -26,7 +29,7 @@
             </div>
         </div>
         <div class="c2">
-            <div class="top_2">  
+            <div class="top_2">
                 <div class="logo_2"><ion-icon name="call-outline" class="eli"></ion-icon></div>
                 <div class="elipse_2"></div>
             </div>
@@ -37,7 +40,7 @@
     </div>
     <div class="categorie2">
         <div class="c3">
-            <div class="top_3">  
+            <div class="top_3">
                 <div class="logo_3"><ion-icon name="storefront-outline" class="img"></ion-icon></div>
                 <div class="elipse_3"></div>
             </div>
@@ -46,7 +49,7 @@
             </div>
         </div>
         <div class="c4">
-            <div class="top_4">  
+            <div class="top_4">
                 <div class="logo_4"><ion-icon name="hammer-outline" class="cube"></ion-icon></div>
                 <div class="elipse_4"></div>
             </div>
@@ -57,7 +60,7 @@
     </div>
     <div class="categorie3">
         <div class="c5">
-            <div class="top_5">  
+            <div class="top_5">
                 <div class="logo_5"><ion-icon name="code-outline" class="cam"></ion-icon></div>
                 <div class="elipse_5"></div>
             </div>
@@ -66,7 +69,7 @@
             </div>
         </div>
         <div class="c6">
-            <div class="top_6">  
+            <div class="top_6">
                 <div class="logo_6"><ion-icon name="albums-outline" class="projet"></ion-icon></div>
                 <div class="elipse_6"></div>
             </div>
@@ -78,7 +81,7 @@
     <div class="space_3"></div>
     <div class="continue">
         <div class="text_continue">Continuer</div>
-         <ion-icon name="arrow-forward-outline"></ion-icon>
+        <ion-icon name="arrow-forward-outline"></ion-icon>
     </div>
 </div>
 
@@ -90,9 +93,9 @@
 <script nomodule src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.js"></script>
 <?php
 render('default', true, [
-	'title' => 'etape2dev',
-	'css' => 'etape2dev',
-	'js' => 'etape1.js',
-	'content' => ob_get_clean(),
+    'title' => 'etape2dev',
+    'css' => 'etape2dev',
+    'js' => 'etape1.js',
+    'content' => ob_get_clean(),
 ]);
 ?>
