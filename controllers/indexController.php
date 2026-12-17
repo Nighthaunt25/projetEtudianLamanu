@@ -1,7 +1,7 @@
 <?php
 
 $error = [];
-
+/*
 if (!empty($_POST)) {
 	$user = new Models\User();
 
@@ -29,6 +29,14 @@ if (!empty($_POST)) {
 		}
 	}
 }
+*/
+
+
+
+
+
+
+
 
 render('index', false, [
 	'error' => $error,

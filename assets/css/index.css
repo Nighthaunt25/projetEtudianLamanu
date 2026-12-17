@@ -1,58 +1,186 @@
-.square_central {
-    height: 100vh;
-    width: 100%;
+/* Reset et base mobile */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 }
 
-
-
-.square_slogan {
-    height: 10rem;
-    width: 100%;
+body {
+    background-color: #FFFFFF;
+    color: #111827;
     display: flex;
     flex-direction: column;
-    
-    justify-content: space-evenly;
     align-items: center;
+    min-height: 100vh;
+    padding: 40px 20px 24px;
 }
 
-.square_card {
-    height: 20rem;
+h1 {
+    font-size: 28px;
+    font-weight: 700;
+    text-align: center;
+    line-height: 1.25;
+    max-width: 320px;
+    margin: 20px auto 32px;
+    color: #111827;
+}
+
+.student-card {
     width: 100%;
+    max-width: 394px;
+    margin: 0 auto 32px;
+}
+
+.card {
+    position: relative;
+    background-color: #EBEBEB;
+    border-radius: 18px;
+    overflow: hidden;
+    padding-bottom: 18px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+}
+
+.back-image {
+    width: 100%;
+    height: 115px;
+    overflow: hidden;
+}
+
+.back-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.profile-image {
+    position: absolute;
+    top: 48px;
+    left: 16px;
+    width: 108px;
+    height: 108px;
+    border-radius: 50%;
+    overflow: hidden;
+    background-color: #243B4A;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+}
+
+.profile-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.card h2 {
+    font-size: 19px;
+    font-weight: 600;
+    color: #111827;
+    padding: 14px 16px 14px 138px;
+}
+
+.badges {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    padding: 6px 14px 0;
+}
+
+.badge {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 20px;
+    line-height: 1.2;
+}
+
+.badge.crea {
+    background-color: #FCE7F3;
+    color: #DB2777;
+    border: 1px solid #F472B6;
+}
+
+.badge.niveau {
+    background-color: #DBEAFE;
+    color: #1E4E68;
+    border: 1px solid #93C5FD;
+}
+
+.badge.contrat {
+    background-color: #DCFCE7;
+    color: #166534;
+    border: 1px solid #4ADE80;
+}
+
+.badge.projets {
+    background-color: #FEE2E2;
+    color: #991B1B;
+    border: 1px solid #F87171;
+}
+
+section:last-of-type {
+    width: 100%;
+    max-width: 394px;
     display: flex;
     flex-direction: column;
-    
-    justify-content: space-evenly;
-    align-items: center;
+    gap: 14px;
+    flex: 1;
 }
 
-
-
-.square_invite {
-    height: 8.6rem;
+section:last-of-type > a:nth-of-type(1) {
+    display: block;
     width: 100%;
-    display: flex;
-    flex-direction: column;
-    
-    justify-content: space-evenly;
-    align-items: center;
+    padding: 15px 20px;
+    text-align: center;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+    color: #1E4E68;
+    background-color: #FFFFFF;
+    border: 2px solid #1E4E68;
+    border-radius: 14px;
+    transition: background-color 0.2s;
 }
 
-.square_login {
-      height: 8.6rem;
+section:last-of-type > a:nth-of-type(1):hover {
+    background-color: #F0F7FA;
+}
+
+/* Bouton plein : "Inscription" */
+section:last-of-type > a:nth-of-type(2) {
+    display: block;
     width: 100%;
+    padding: 16px 20px;
+    text-align: center;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+    color: #FFFFFF;
+    background-color: #214F6B;
+    border: 2px solid #214F6B;
+    border-radius: 14px;
+    transition: background-color 0.2s;
+}
+
+section:last-of-type > a:nth-of-type(2):hover {
+    background-color: #183B50;
+}
+
+/* Lien de connexion collé en bas de l'écran */
+section:last-of-type > div {
+    margin-top: auto;
+    padding-top: 40px;
     display: flex;
-    flex-direction: column;
-    
-    justify-content: space-evenly;
+    justify-content: center;
     align-items: center;
+    gap: 5px;
+    font-size: 14px;
+    color: #111827;
 }
 
-.mi {
-    color: inherit;
-  text-decoration: none;
-}
-
-.in {
-    color: inherit;
-  text-decoration: none;
+section:last-of-type > div a {
+    color: #214F6B;
+    font-weight: 500;
+    text-decoration: underline;
 }
