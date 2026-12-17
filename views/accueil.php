@@ -31,20 +31,6 @@
             </div>
         </div>
     <?php } ?>
-
-
-
-    <div class="card">
-        <img src="../assets/img/back/image.png" class="back-image">
-        <img src="../assets/img/profile/profile.png" class="profile-image">
-        <h2 class="card-name">Soen Audran</h2>
-        <div class="badges">
-            <div class="badge crea">Créa</div>
-            <div class="badge niveau">B2</div>
-            <div class="badge contrat">Alternance</div>
-            <div class="badge projets">4+ Projets</div>
-        </div>
-    </div>
 </div>
 
 <script type="module" src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js"></script>
