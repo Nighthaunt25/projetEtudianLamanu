@@ -2,63 +2,132 @@
 
 namespace Models;
 
+use Exception;
+use PDO;
 
-class Student extends Database {
 
-    public function findByCriteria(?string $specialite, ?string $contrat, ?string $niveau): array {
-        $sql = "SELECT DISTINCT s.*, u.email 
-                FROM student s
-                JOIN `user` u ON s.id_user = u.id
-                WHERE 1=1";
-        $params = [];
+class Student extends Database
+{
 
-        if (!empty($specialite)) {
-            $sql .= " AND s.id IN (
-                SELECT st.id_student FROM student_tag st 
-                JOIN tag t ON st.id_tag = t.id 
-                WHERE t.category = 'specialite' AND t.name = :specialite
-            )";
-            $params['specialite'] = $specialite;
-        }
+    private $id;
+    private $first_name;
+    private $last_name;
+    private $tag_list;
+    private $description;
+    private $id_user;
 
-        if (!empty($contrat) && $contrat !== 'Je ne sais pas encore') {
-            $sql .= " AND s.id IN (
-                SELECT st.id_student FROM student_tag st 
-                JOIN tag t ON st.id_tag = t.id 
-                WHERE t.category = 'recherche' AND (t.name = :contrat OR t.name = 'Les deux')
-            )";
-            $params['contrat'] = $contrat;
-        }
-
-        if (!empty($niveau) && $niveau !== 'Peu importe') {
-            $sql .= " AND s.id IN (
-                SELECT st.id_student FROM student_tag st 
-                JOIN tag t ON st.id_tag = t.id 
-                WHERE t.category = 'niveau' AND t.name = :niveau
-            )";
-            $params['niveau'] = $niveau;
-        }
-
-        $stmt = $this->db->prepare($sql);
-        $stmt->execute($params);
-        $students = $stmt->fetchAll();
-
-        // Récupérer les badges de chaque étudiant trouvé
-        foreach ($students as &$student) {
-            $student['tags'] = $this->getStudentTags($student['id']);
-        }
-
-        return $students;
+    public function getID()
+    {
+        return $this->id;
+    }
+    public function setId($value)
+    {
+        if (empty($value))
+            throw new Exception("id must be completed");
+        $this->id = $value;
     }
 
-    public function getStudentTags(int $studentId): array {
-        $stmt = $this->db->prepare("
-            SELECT t.name, t.category 
-            FROM tag t
-            JOIN student_tag st ON t.id = st.id_tag
-            WHERE st.id_student = :id_student
-        ");
-        $stmt->execute(['id_student' => $studentId]);
-        return $stmt->fetchAll();
+    public function getFirstName()
+    {
+        return $this->first_name;
     }
+    public function setFirstName($value)
+    {
+        if (empty($value))
+            throw new Exception('first name is required');
+        if (strlen($value) < 3)
+            throw new Exception('first name must be at least 3 characters');
+        $this->first_name = $value;
+    }
+
+    public function getLastName()
+    {
+        return $this->last_name;
+    }
+    public function setLastName($value)
+    {
+        if (empty($value))
+            throw new Exception("last name must exist");
+        if (strlen($value) < 3)
+            throw new Exception("Error Processing Request");
+
+        $this->last_name = $value;
+    }
+
+
+    public function getTagList()
+    {
+        return $this->tag_list;
+    }
+    public function setTagList()
+    {
+        $queryExecute = $this->db->prepare("SELECT `name` FROM `tag` 
+            INNER JOIN `student_tag` ON 
+            `tag`.`id` = `student_tag`.`id_tag` 
+            WHERE `student_tag`.`id_student` = :id;");
+
+        $queryExecute->bindValue(':id', $this->id, PDO::PARAM_INT);
+        $queryExecute->execute();
+
+        $this->tag_list = $queryExecute->fetchAll(PDO::FETCH_COLUMN);
+    }
+    public function getDescription()
+    {
+        return $this->description;
+    }
+    public function setDescription($value)
+    {
+        if (empty($value))
+            throw new Exception("description must exist");
+        if (strlen($value) < 3)
+            throw new Exception("Error Processing Request");
+
+        $this->description = $value;
+    }
+
+    public function getIdUser()
+    {
+        return $this->id_user;
+    }
+    public function setIdUser($value)
+    {
+        if (empty($value))
+            throw new Exception("id user must exist");
+        $this->id_user = $value;
+    }
+
+    public function getAllStudent()
+    {
+        $queryExecute = $this->db->prepare("SELECT * FROM `student` WHERE 1");
+        $queryExecute->execute();
+
+        return $queryExecute->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+    public function updateTags($tagIds)
+    {
+        $queryExecute = $this->db->prepare("DELETE FROM `student_tag` WHERE `id_student` = :id_student");
+        $queryExecute->bindValue(':id_student', $this->id, PDO::PARAM_INT);
+        $queryExecute->execute();
+
+        if (!empty($tagIds)) {
+            $insertTag = $this->db->prepare("INSERT INTO `student_tag` (`id_student`, `id_tag`) VALUES (:id_student, :id_tag)");
+            foreach ($tagIds as $idTag) {
+                $insertTag->bindValue(':id_student', $this->id, PDO::PARAM_INT);
+                $insertTag->bindValue(':id_tag', (int) $idTag, PDO::PARAM_INT);
+                $insertTag->execute();
+            }
+        }
+
+        return true;
+    }
+
+    public function deleteStudent(){
+        $queryExecute = $this->db->prepare("DELETE FROM `student` WHERE id = :id");
+        $queryExecute->bindValue(':id', $this->id, PDO::PARAM_INT);
+
+        return $queryExecute->execute();
+    }
+
+
 }

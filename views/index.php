@@ -24,10 +24,10 @@
 
 <section class="actions">
 	<a href="/accueil" class="btn-outline">Découvrez nos étudiants</a>
-	<a href="/register" class="btn-primary">Inscription</a>
+	<a href="/inscription2" class="btn-primary">Inscription</a>
 	<div class="login-prompt">
 		<p>Déjà inscrit ou étudiant ?</p>
-		<a href="/login">Se connecter</a>
+		<a href="/connexion">Se connecter</a>
 	</div>
 </section>
 

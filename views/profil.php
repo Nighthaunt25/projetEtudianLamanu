@@ -107,10 +107,9 @@
             </div>
         </div>
         <div class="btn_action">
-    <div class="btn_action_2" id="1">annuler</div>
-    <div class="btn_action_3" id="2">supprimer
-    </div>
-    </div>
+            <div class="btn_action_2" id="1">annuler</div>
+            <div class="btn_action_3" id="2">supprimer</div>
+        </div>
 
     <!-- Bouton Enregistrer -->
     <button class="save_btn">

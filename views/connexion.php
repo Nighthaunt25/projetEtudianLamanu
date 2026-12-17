@@ -9,7 +9,7 @@
 	</div>
 	<div class="MDP">Mot de Passe
 		<input type=text class="mdp2" placeholder="1234">
-		<a href="mot-de-passe-oublie">Mot de Passe oublié ?</a>
+		<a href="/mpo">Mot de Passe oublié ?</a>
 	</div>
 	<div class="space_2"></div>
 	<div class="square_button">
