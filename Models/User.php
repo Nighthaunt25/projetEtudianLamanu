@@ -8,24 +8,19 @@ use PDO;
 class User extends Database
 {
 	private $id;
-	private $username;
 	private $email;
 	private $password;
+	private $role;
 
-	public function getUsername()
-	{
-		return $this->username;
+
+
+	public function getID(){
+		return $this->id;
 	}
-
-	public function setUsername($value)
-	{
-		if (empty($value)) throw new Exception('Username is required');
-		if (strlen($value) > 3 && strlen($value) < 10) throw new Exception('Username must be between 3 and 10 characters');
-		if (preg_match('/^[a-zA-Z0-9]+$/', $value)) throw new Exception('Username can only contain letters and numbers');
-
-		$this->username = htmlspecialchars($value);
+	public function setID($value){
+		if (empty($value)) throw new Exception("Id is required");
+		$this->id = $value;
 	}
-
 	public function getEmail()
 	{
 		return $this->email;
@@ -38,19 +33,38 @@ class User extends Database
 
 		$this->email = htmlspecialchars($value);
 	}
-
-	public function setPassword($value)
+	
+	public function getPassword()
+	{
+		return $this->password;
+	}
+	public function setNewPassword($value)
 	{
 		if (empty($value)) throw new Exception('Password is required');
 		if (strlen($value) > 3) throw new Exception('Password must be at least 3 characters');
 
 		$this->password = password_hash($value, PASSWORD_DEFAULT);
 	}
+	public function setPassword($value){
+		if (empty($value)) throw new Exception('Password is required');
+		if (strlen($value) > 3) throw new Exception('Password must be at least 3 characters');
 
-	public function getPassword()
-	{
-		return $this->password;
+		$this->password = $value;
 	}
+
+		public function getRole()
+	{
+		return $this->role;
+	}
+
+	public function setRole($value)
+	{
+		if (empty($value)) throw new Exception('Role is required');
+		if (strlen($value) < 3 && strlen($value) > 20) throw new Exception('role must be between 3 and 20 characters');
+
+		$this->role = htmlspecialchars($value);
+	}
+
 
 	public function register()
 	{
