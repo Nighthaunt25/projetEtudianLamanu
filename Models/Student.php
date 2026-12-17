@@ -59,14 +59,14 @@ class Student extends Database
     {
         return $this->tag_list;
     }
-    public function setTagList()
+    public function setTagList($value)
     {
         $queryExecute = $this->db->prepare("SELECT `name` FROM `tag` 
             INNER JOIN `student_tag` ON 
             `tag`.`id` = `student_tag`.`id_tag` 
             WHERE `student_tag`.`id_student` = :id;");
 
-        $queryExecute->bindValue(':id', $this->id, PDO::PARAM_INT);
+        $queryExecute->bindValue(':id', $value, PDO::PARAM_INT);
         $queryExecute->execute();
 
         $this->tag_list = $queryExecute->fetchAll(PDO::FETCH_COLUMN);
