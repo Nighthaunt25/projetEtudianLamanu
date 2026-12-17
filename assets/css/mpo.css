@@ -1,0 +1,104 @@
+body{
+
+    margin: 0.5rem;
+    padding: 0rem;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+} 
+
+@media (max-width: 768px) {
+.square_central{
+    height: 100vh;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    
+
+}
+
+.arrow_parent{
+height: 4rem;
+width: 100%;
+display: flex;
+align-items: center;
+justify-content: start;
+
+
+}
+
+.arrow {
+    height:2rem ;
+    width: 2rem;
+    border:solid 2px black ; 
+    border-radius: 1.4rem;   
+    display: flex;
+    justify-content: center;
+    margin-left: 0.5rem;
+}
+
+.space_1{
+    height:2rem;
+    width: 100%;
+    
+}
+
+.mail {
+    display:flex ;
+    flex-direction: column;
+}
+
+.mail2 {
+    height: 3rem;
+    width: 100%;
+    border-radius: 1rem;
+    border-style: solid;
+}
+
+.mdp{
+    display: flex;
+    flex-direction: column-reverse;
+
+}
+
+.mdp2{
+     height: 3rem;
+    width: 100%;
+    border-radius: 1rem;
+    border-style: solid;
+}
+
+
+
+.space_2 {
+    height: 21rem;
+    width: 100%;
+    
+   
+}
+
+.button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 1rem;
+    color: white;
+    text-decoration: none;
+    height:3rem;
+    width: 100%;
+    background-color: darkblue;
+
+}
+
+.inscription2 {
+    text-decoration: none;
+}
+
+.inscription2,
+.inscription{
+    display: flex;
+    justify-content: center;
+}
+
+
+
+}

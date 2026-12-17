@@ -1,0 +1,194 @@
+body{
+
+    margin: 0.5rem;
+    padding: 0rem;
+    overflow: hidden;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+} 
+
+@media (max-width: 768px) {
+.square_central{
+    height: 100vh;
+    width: 96%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.6rem;
+    
+
+}
+
+.arrow_parent{
+height: 4rem;
+width: 100%;
+display: flex;
+align-items: center;
+justify-content: start;
+
+
+}
+
+.arrow {
+    height:2rem ;
+    width: 2rem;
+    border:solid 2px black ; 
+    border-radius: 1.4rem;   
+    display: flex;
+    justify-content: center;
+    margin-left: 0.5rem;
+}
+
+.text_top {
+    display: flex;
+    flex-direction: row;
+    height: 1.5rem;
+    width: 100%;
+    gap: 12.5rem;
+}
+
+.bar_top {
+     display: flex;
+    flex-direction: row;
+    height: 1.5rem;
+    width: 100%;
+    gap: 1rem;
+    
+}
+
+.square_bar_1,
+.square_bar_2 {
+    height: 1rem;
+    width: 30%;
+    background-color: darkblue;
+    border-radius: 1rem;
+}
+
+
+.square_bar_3,
+.square_bar_4 {
+    height: 1rem;
+    width: 30%;
+    background-color: lightgray;
+    border-radius: 1rem;
+    
+}
+
+
+.text_middle {
+    display: flex;
+    flex-direction: row;
+}
+.surligner {
+    color: #1ffe75;
+    height: 1.5rem;
+    width: 45%;
+    background-color: #d1f5de;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 0.4rem;
+}
+
+
+.categorie1,
+.categorie2,
+.categorie3 {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+}
+
+.c1,
+.c2,
+.c3,
+.c4,
+.c5,
+.c6 {
+    height: 7rem;
+    width: 40%;
+    border: solid 2px gray;
+    border-radius: 1rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.top_1,
+.top_2,
+.top_3,
+.top_4,
+.top_5,
+.top_6 {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 3rem;
+}
+
+.logo_1,
+.logo_2,
+.logo_3,
+.logo_4,
+.logo_5,
+.logo_6 {
+    height: 3.5rem;
+    width: 3.5rem;
+    border-radius: 1rem;
+    background-color: #d1f5de;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.web,
+.eli,
+.img,
+.cube,
+.cam,
+.projet {
+    height: 2rem;
+    width: 2rem;
+    color: #1ffe75;
+}
+
+.elipse_1,
+.elipse_2,
+.elipse_3,
+.elipse_4,
+.elipse_5,
+.elipse_6 {
+    height: 2rem;
+    width: 2rem;
+    border-radius: 1.3rem;
+    border: solid 2px gray;
+}
+
+
+    
+
+.space_3{
+    height: 6rem;
+    width: 100%;
+    
+}
+
+
+.continue{
+    height: 3rem;
+    width: 100%;
+    background-color: darkblue;
+    color: white;
+    border-radius: 1rem;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+
+
+}

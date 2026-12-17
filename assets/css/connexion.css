@@ -2,6 +2,7 @@ body{
 
     margin: 0.5rem;
     padding: 0rem;
+    overflow: hidden;
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 } 
 
@@ -98,5 +99,7 @@ justify-content: start;
     display: flex;
     justify-content: center;
 }
+
+
 
 }
